@@ -18,7 +18,7 @@
 - Subtle glowing grid backdrop; clean typography.
 - Sections: Home (hero with profile photo), About, Skills (categorized), Projects, Education & Experience, Contact.
 - Sticky nav with active-section highlighting.
-- Contact form opens the visitor's mail client pre-filled (not a fake success message); Download CV button links to CV file.
+- Contact form submits server-side with "Sending…" state, success confirmation, and error fallback showing the direct email; no fake success message.
 - Uses custom hooks for scroll reveal; no extra UI/icon packages.
 
 ## Decisions, constraints & rationale
@@ -27,9 +27,12 @@
 - Real personal data preserved from old components: photo, email (takundadzowa3@gmail.com), phone, location, GitHub profile; projects: AI notes platform, e-commerce platform, YouTube downloader, automation bots.
 - LinkedIn button currently points to a generic link — real URL pending from user.
 - App renders the portfolio directly (no router); old routing-free product components deleted.
+- Contact form pipeline: submission → Supabase edge function → validation → stored in a messages table → emailed via Resend to takundadzowa3@gmail.com with visitor's email as reply-to. Chosen so messages arrive in Gmail automatically instead of opening the visitor's mail client.
+- Resend API key not yet configured: messages currently save to the database but are not emailed until the key is added to secure storage (never store the key value in memory). Free Resend plan sends from their test address initially.
 
 ## Open questions & assumptions
 
 - Real LinkedIn URL not yet provided.
+- Resend API key pending from user; email delivery inactive until added to secure storage.
 - CV file assumed current and present in project assets.
 - Project details/descriptions inferred from old site; may need user confirmation for accuracy.

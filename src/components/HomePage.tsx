@@ -547,17 +547,49 @@ function Experience() {
 function Contact() {
   const [sent, setSent] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState('');
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const data = new FormData(e.currentTarget);
-    const subject = encodeURIComponent(String(data.get('subject') || 'Contact Form Submission'));
-    const body = encodeURIComponent(
-      `Name: ${data.get('name')}\nEmail: ${data.get('email')}\n\n${data.get('message')}`
-    );
-    window.location.href = `mailto:takundadzowa3@gmail.com?subject=${subject}&body=${body}`;
-    setSent(true);
-    e.currentTarget.reset();
-    setTimeout(() => setSent(false), 4000);
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    setSending(true);
+    setError('');
+
+    try {
+      const apiUrl = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/contact-form`;
+      const response = await fetch(apiUrl, {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          name: data.get('name'),
+          email: data.get('email'),
+          subject: data.get('subject'),
+          message: data.get('message'),
+        }),
+      });
+
+      const result = await response.json().catch(() => null);
+      if (!response.ok || !result?.ok) {
+        throw new Error(result?.error || `Request failed (${response.status})`);
+      }
+
+      setSent(true);
+      form.reset();
+      setTimeout(() => setSent(false), 6000);
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : 'Something went wrong — please email me directly at takundadzowa3@gmail.com.'
+      );
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -594,27 +626,28 @@ function Contact() {
           <Reveal delay={120}>
             <form onSubmit={handleSubmit} className="bg-slate-900/60 border border-white/5 rounded-2xl p-8 space-y-5">
               <div className="grid sm:grid-cols-2 gap-5">
-                <input required type="text" placeholder="Your name"
+                <input required name="name" type="text" placeholder="Your name"
                   className="px-4 py-3 rounded-2xl bg-slate-800/60 border border-slate-700 text-white placeholder-slate-500
                     focus:outline-none focus:border-teal-500/60 transition-colors" />
-                <input required type="email" placeholder="Your email"
+                <input required name="email" type="email" placeholder="Your email"
                   className="px-4 py-3 rounded-2xl bg-slate-800/60 border border-slate-700 text-white placeholder-slate-500
                     focus:outline-none focus:border-teal-500/60 transition-colors" />
               </div>
-              <input type="text" placeholder="Subject"
+              <input name="subject" type="text" placeholder="Subject"
                 className="w-full px-4 py-3 rounded-2xl bg-slate-800/60 border border-slate-700 text-white placeholder-slate-500
                   focus:outline-none focus:border-teal-500/60 transition-colors" />
-              <textarea required rows={5} placeholder="Your message"
+              <textarea required name="message" rows={5} placeholder="Your message"
                 className="w-full px-4 py-3 rounded-2xl bg-slate-800/60 border border-slate-700 text-white placeholder-slate-500
                   focus:outline-none focus:border-teal-500/60 transition-colors resize-none" />
-              <button type="submit"
+              <button type="submit" disabled={sending}
                 className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-teal-600 hover:bg-teal-500
-                  text-white font-medium transition-all hover:shadow-lg hover:shadow-teal-900/40">
-                <Send className="w-4 h-4" /> Send Message
+                  disabled:opacity-60 disabled:cursor-not-allowed text-white font-medium transition-all hover:shadow-lg hover:shadow-teal-900/40">
+                <Send className="w-4 h-4" /> {sending ? 'Sending…' : 'Send Message'}
               </button>
               {sent && (
                 <p className="text-teal-400 text-sm text-center">Thanks for reaching out — I'll get back to you soon.</p>
               )}
+              {error && <p className="text-red-400 text-sm text-center">{error}</p>}
             </form>
           </Reveal>
         </div>
