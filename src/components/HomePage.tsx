@@ -121,13 +121,13 @@ const skillGroups = [
   },
   {
     title: 'Backend',
-    skills: ['Node.js', 'Python', 'Express', 'REST APIs', 'Authentication'],
+    skills: ['Node.js', 'Python', 'C++', 'Java', 'REST APIs'],
     blurb: 'Secure server-side logic, API design and third-party integrations built to scale.',
     icon: <Server className="w-6 h-6" />,
   },
   {
     title: 'Databases',
-    skills: ['PostgreSQL', 'Supabase', 'SQL', 'Data Modelling', 'Row Level Security'],
+    skills: ['MySQL (XAMPP)', 'PostgreSQL', 'Supabase', 'SQL', 'Data Modelling'],
     blurb: 'Well-structured schemas, safe migrations and performant queries.',
     icon: <Database className="w-6 h-6" />,
   },
