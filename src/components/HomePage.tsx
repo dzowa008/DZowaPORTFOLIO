@@ -240,7 +240,7 @@ function Header() {
             <button
               key={item.id}
               onClick={() => go(item.id)}
-              className={`px-4 py-2 rounded-lg text-sm transition-colors ${
+              className={`px-5 py-2 rounded-full text-sm transition-colors ${
                 active === item.id
                   ? 'text-teal-300 bg-teal-500/10'
                   : 'text-slate-300 hover:text-white hover:bg-white/5'
@@ -254,7 +254,7 @@ function Header() {
         <a
           href="#contact"
           onClick={(e) => { e.preventDefault(); go('contact'); }}
-          className="hidden md:inline-flex items-center gap-2 text-sm font-medium px-4 py-2 rounded-lg
+          className="hidden md:inline-flex items-center gap-2 text-sm font-medium px-5 py-2 rounded-full
             border border-teal-500/40 text-teal-300 hover:bg-teal-500/10 transition-colors"
         >
           Hire Me <ArrowRight className="w-4 h-4" />
@@ -271,7 +271,7 @@ function Header() {
             <button
               key={item.id}
               onClick={() => go(item.id)}
-              className={`block w-full text-left px-4 py-3 rounded-lg text-sm ${
+              className={`block w-full text-left px-4 py-3 rounded-full text-sm ${
                 active === item.id ? 'text-teal-300 bg-teal-500/10' : 'text-slate-300'
               }`}
             >
@@ -312,7 +312,7 @@ function Hero() {
             <a
               href="#projects"
               onClick={(e) => { e.preventDefault(); document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' }); }}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-teal-600 hover:bg-teal-500
+              className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-teal-600 hover:bg-teal-500
                 text-white font-medium transition-all hover:shadow-lg hover:shadow-teal-900/40"
             >
               View My Work <ArrowRight className="w-4 h-4" />
@@ -320,7 +320,7 @@ function Hero() {
             <a
               href="/Takunda Dzowa Cv.pdf"
               download
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-slate-700
+              className="inline-flex items-center gap-2 px-7 py-3 rounded-full border border-slate-700
                 text-slate-200 hover:border-teal-500/50 hover:text-teal-300 transition-colors"
             >
               <Download className="w-4 h-4" /> Download CV
@@ -595,20 +595,20 @@ function Contact() {
             <form onSubmit={handleSubmit} className="bg-slate-900/60 border border-white/5 rounded-2xl p-8 space-y-5">
               <div className="grid sm:grid-cols-2 gap-5">
                 <input required type="text" placeholder="Your name"
-                  className="px-4 py-3 rounded-lg bg-slate-800/60 border border-slate-700 text-white placeholder-slate-500
+                  className="px-4 py-3 rounded-2xl bg-slate-800/60 border border-slate-700 text-white placeholder-slate-500
                     focus:outline-none focus:border-teal-500/60 transition-colors" />
                 <input required type="email" placeholder="Your email"
-                  className="px-4 py-3 rounded-lg bg-slate-800/60 border border-slate-700 text-white placeholder-slate-500
+                  className="px-4 py-3 rounded-2xl bg-slate-800/60 border border-slate-700 text-white placeholder-slate-500
                     focus:outline-none focus:border-teal-500/60 transition-colors" />
               </div>
               <input type="text" placeholder="Subject"
-                className="w-full px-4 py-3 rounded-lg bg-slate-800/60 border border-slate-700 text-white placeholder-slate-500
+                className="w-full px-4 py-3 rounded-2xl bg-slate-800/60 border border-slate-700 text-white placeholder-slate-500
                   focus:outline-none focus:border-teal-500/60 transition-colors" />
               <textarea required rows={5} placeholder="Your message"
-                className="w-full px-4 py-3 rounded-lg bg-slate-800/60 border border-slate-700 text-white placeholder-slate-500
+                className="w-full px-4 py-3 rounded-2xl bg-slate-800/60 border border-slate-700 text-white placeholder-slate-500
                   focus:outline-none focus:border-teal-500/60 transition-colors resize-none" />
               <button type="submit"
-                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-teal-600 hover:bg-teal-500
+                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-teal-600 hover:bg-teal-500
                   text-white font-medium transition-all hover:shadow-lg hover:shadow-teal-900/40">
                 <Send className="w-4 h-4" /> Send Message
               </button>
