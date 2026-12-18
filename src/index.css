@@ -7,27 +7,27 @@ html {
 }
 
 body {
-  background-color: #0a0f0f;
-  color: #e2e8e6;
+  background-color: #171310;
+  color: #e8e2da;
   font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
 }
 
 ::selection {
-  background: rgba(45, 212, 191, 0.25);
+  background: rgba(217, 154, 78, 0.25);
 }
 
 ::-webkit-scrollbar {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #0a0f0f;
+  background: #171310;
 }
 ::-webkit-scrollbar-thumb {
-  background: #134e4a;
+  background: #5b3f24;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #0f766e;
+  background: #7a5330;
 }
 
 /* ---------- 3D utilities ---------- */
@@ -106,7 +106,7 @@ body {
   transform-style: preserve-3d;
 }
 .tilt-card:hover {
-  box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(45, 212, 191, 0.15);
+  box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(217, 154, 78, 0.15);
 }
 
 /* Flip cards */
@@ -124,7 +124,7 @@ body {
 
 /* Gradient text */
 .text-gradient {
-  background: linear-gradient(120deg, #5eead4, #2dd4bf 55%, #0d9488);
+  background: linear-gradient(120deg, #ecd3ac, #d99a4e 60%, #b97a3a);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -133,7 +133,7 @@ body {
 /* Subtle grid backdrop for hero */
 .bg-grid {
   background-image:
-    linear-gradient(rgba(45, 212, 191, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(45, 212, 191, 0.06) 1px, transparent 1px);
+    linear-gradient(rgba(217, 154, 78, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(217, 154, 78, 0.05) 1px, transparent 1px);
   background-size: 48px 48px;
 }

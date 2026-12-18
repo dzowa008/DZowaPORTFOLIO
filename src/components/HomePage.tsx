@@ -40,7 +40,7 @@ function TechCube() {
     <div className="perspective-1000 flex items-center justify-center py-10">
       <div className="relative">
         {/* glow behind */}
-        <div className="absolute inset-0 bg-teal-500/10 blur-3xl rounded-full animate-drift" />
+        <div className="absolute inset-0 bg-amber-500/10 blur-3xl rounded-full animate-drift" />
         <div className="animate-float-y">
           <div className="animate-cube preserve-3d relative w-[180px] h-[180px]">
             {cubeFaces.map((face, i) => (
@@ -48,11 +48,11 @@ function TechCube() {
                 key={i}
                 style={{ transform: face.transform }}
                 className="absolute inset-0 flex flex-col items-center justify-center gap-2
-                  border border-teal-500/25 bg-slate-900/70 backdrop-blur-sm
-                  text-teal-300 shadow-[inset_0_0_40px_rgba(45,212,191,0.08)]"
+                  border border-amber-500/25 bg-stone-900/70 backdrop-blur-sm
+                  text-amber-300 shadow-[inset_0_0_40px_rgba(217, 154, 78, 0.08)]"
               >
                 {face.icon}
-                <span className="text-xs font-medium tracking-widest uppercase text-teal-400/80">
+                <span className="text-xs font-medium tracking-widest uppercase text-amber-400/80">
                   {face.label}
                 </span>
               </div>
@@ -61,7 +61,7 @@ function TechCube() {
         </div>
         {/* orbit ring */}
         <div className="absolute -inset-10 pointer-events-none">
-          <div className="animate-ring w-full h-full rounded-full border border-dashed border-teal-500/15" />
+          <div className="animate-ring w-full h-full rounded-full border border-dashed border-amber-500/15" />
         </div>
       </div>
     </div>
@@ -226,13 +226,12 @@ function Header() {
   return (
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
-        scrolled ? 'bg-[#0a0f0f]/85 backdrop-blur-md border-b border-white/5' : 'bg-transparent'
+        scrolled ? 'bg-[#171310]/85 backdrop-blur-md border-b border-white/5' : 'bg-transparent'
       }`}
     >
       <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
         <button onClick={() => go('home')} className="font-semibold tracking-tight text-lg">
-          <span className="text-teal-400">{'<'}</span>Takunda Dzowa
-          <span className="text-teal-400">{'/>'}</span>
+          Takunda Dzowa
         </button>
 
         <nav className="hidden md:flex items-center gap-1">
@@ -242,8 +241,8 @@ function Header() {
               onClick={() => go(item.id)}
               className={`px-5 py-2 rounded-full text-sm transition-colors ${
                 active === item.id
-                  ? 'text-teal-300 bg-teal-500/10'
-                  : 'text-slate-300 hover:text-white hover:bg-white/5'
+                  ? 'text-amber-300 bg-amber-500/10'
+                  : 'text-stone-300 hover:text-white hover:bg-white/5'
               }`}
             >
               {item.label}
@@ -255,24 +254,24 @@ function Header() {
           href="#contact"
           onClick={(e) => { e.preventDefault(); go('contact'); }}
           className="hidden md:inline-flex items-center gap-2 text-sm font-medium px-5 py-2 rounded-full
-            border border-teal-500/40 text-teal-300 hover:bg-teal-500/10 transition-colors"
+            border border-amber-500/40 text-amber-300 hover:bg-amber-500/10 transition-colors"
         >
           Hire Me <ArrowRight className="w-4 h-4" />
         </a>
 
-        <button onClick={() => setOpen(!open)} className="md:hidden p-2 text-slate-300">
+        <button onClick={() => setOpen(!open)} className="md:hidden p-2 text-stone-300">
           {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </button>
       </div>
 
       {open && (
-        <div className="md:hidden bg-[#0a0f0f]/95 backdrop-blur-md border-t border-white/5 px-6 py-4 space-y-1">
+        <div className="md:hidden bg-[#171310]/95 backdrop-blur-md border-t border-white/5 px-6 py-4 space-y-1">
           {navItems.map((item) => (
             <button
               key={item.id}
               onClick={() => go(item.id)}
               className={`block w-full text-left px-4 py-3 rounded-full text-sm ${
-                active === item.id ? 'text-teal-300 bg-teal-500/10' : 'text-slate-300'
+                active === item.id ? 'text-amber-300 bg-amber-500/10' : 'text-stone-300'
               }`}
             >
               {item.label}
@@ -288,12 +287,12 @@ function Hero() {
   return (
     <section id="home" className="relative min-h-screen flex items-center overflow-hidden">
       <div className="absolute inset-0 bg-grid animate-grid pointer-events-none" />
-      <div className="absolute -top-32 -left-32 w-[500px] h-[500px] bg-teal-900/20 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 right-0 w-[400px] h-[400px] bg-slate-800/40 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute -top-32 -left-32 w-[500px] h-[500px] bg-amber-900/20 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 right-0 w-[400px] h-[400px] bg-stone-800/40 rounded-full blur-3xl pointer-events-none" />
 
       <div className="relative max-w-6xl mx-auto px-6 py-28 grid lg:grid-cols-2 gap-14 items-center w-full">
         <div>
-          <p className="text-teal-400 font-mono text-sm mb-4 tracking-wide">
+          <p className="text-amber-400 text-sm mb-4 tracking-wide">
             Hello, I'm
           </p>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight">
@@ -302,7 +301,7 @@ function Hero() {
           <h2 className="text-2xl sm:text-3xl font-semibold text-gradient mt-3">
             Full-Stack Developer
           </h2>
-          <p className="mt-6 text-slate-400 leading-relaxed max-w-lg">
+          <p className="mt-6 text-stone-400 leading-relaxed max-w-lg">
             Software engineering diploma student building complete web applications — from
             responsive React frontends to secure Node.js backends and well-structured databases.
             I turn ideas into working, production-ready products.
@@ -312,16 +311,16 @@ function Hero() {
             <a
               href="#projects"
               onClick={(e) => { e.preventDefault(); document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' }); }}
-              className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-teal-600 hover:bg-teal-500
-                text-white font-medium transition-all hover:shadow-lg hover:shadow-teal-900/40"
+              className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-amber-600 hover:bg-amber-500
+                text-white font-medium transition-all hover:shadow-lg hover:shadow-amber-900/40"
             >
               View My Work <ArrowRight className="w-4 h-4" />
             </a>
             <a
               href="/Takunda Dzowa Cv.pdf"
               download
-              className="inline-flex items-center gap-2 px-7 py-3 rounded-full border border-slate-700
-                text-slate-200 hover:border-teal-500/50 hover:text-teal-300 transition-colors"
+              className="inline-flex items-center gap-2 px-7 py-3 rounded-full border border-stone-700
+                text-stone-200 hover:border-amber-500/50 hover:text-amber-300 transition-colors"
             >
               <Download className="w-4 h-4" /> Download CV
             </a>
@@ -329,15 +328,15 @@ function Hero() {
 
           <div className="mt-10 flex items-center gap-5">
             <a href="https://github.com/dzowa008" target="_blank" rel="noreferrer" aria-label="GitHub"
-              className="p-2 rounded-lg text-slate-400 hover:text-teal-300 hover:bg-white/5 transition-colors">
+              className="p-2 rounded-lg text-stone-400 hover:text-amber-300 hover:bg-white/5 transition-colors">
               <Github className="w-5 h-5" />
             </a>
             <a href="https://linkedin.com" target="_blank" rel="noreferrer" aria-label="LinkedIn"
-              className="p-2 rounded-lg text-slate-400 hover:text-teal-300 hover:bg-white/5 transition-colors">
+              className="p-2 rounded-lg text-stone-400 hover:text-amber-300 hover:bg-white/5 transition-colors">
               <Linkedin className="w-5 h-5" />
             </a>
             <a href="mailto:takundadzowa3@gmail.com" aria-label="Email"
-              className="p-2 rounded-lg text-slate-400 hover:text-teal-300 hover:bg-white/5 transition-colors">
+              className="p-2 rounded-lg text-stone-400 hover:text-amber-300 hover:bg-white/5 transition-colors">
               <Mail className="w-5 h-5" />
             </a>
           </div>
@@ -345,13 +344,13 @@ function Hero() {
 
         <div className="flex flex-col items-center gap-6">
           <div className="relative">
-            <div className="absolute inset-0 bg-teal-500/20 blur-2xl rounded-full" />
+            <div className="absolute inset-0 bg-amber-500/20 blur-2xl rounded-full" />
             <img
               src={profilePhoto}
               alt="Takunda Dzowa"
-              className="relative w-32 h-32 rounded-full object-cover border-2 border-teal-500/40 shadow-lg"
+              className="relative w-32 h-32 rounded-full object-cover border-2 border-amber-500/40 shadow-lg"
             />
-            <span className="absolute bottom-1 right-1 w-4 h-4 bg-emerald-500 border-2 border-[#0a0f0f] rounded-full" />
+            <span className="absolute bottom-1 right-1 w-4 h-4 bg-emerald-500 border-2 border-[#171310] rounded-full" />
           </div>
           <TechCube />
         </div>
@@ -363,7 +362,7 @@ function Hero() {
 function SectionHeading({ kicker, title }: { kicker: string; title: string }) {
   return (
     <div className="text-center mb-14">
-      <p className="text-teal-400 font-mono text-sm mb-2">{kicker}</p>
+      <p className="text-amber-400 text-sm mb-2">{kicker}</p>
       <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">{title}</h2>
     </div>
   );
@@ -374,17 +373,17 @@ function About() {
     <section id="about" className="py-24">
       <div className="max-w-6xl mx-auto px-6">
         <Reveal>
-          <SectionHeading kicker="// about me" title="Who I Am" />
+          <SectionHeading kicker="About me" title="Who I Am" />
         </Reveal>
         <div className="grid lg:grid-cols-3 gap-8">
           <Reveal delay={0} className="lg:col-span-2">
-            <div className="bg-slate-900/50 border border-white/5 rounded-2xl p-8 h-full">
-              <p className="text-slate-300 leading-relaxed">
+            <div className="bg-stone-900/50 border border-white/5 rounded-2xl p-8 h-full">
+              <p className="text-stone-300 leading-relaxed">
                 I'm a full-stack developer currently completing a Diploma in Software Engineering.
                 I enjoy every layer of the stack: designing a clean database schema, wiring up a
                 reliable API, and polishing the interface users actually touch.
               </p>
-              <p className="text-slate-400 leading-relaxed mt-4">
+              <p className="text-stone-400 leading-relaxed mt-4">
                 My studies have given me strong foundations in software design, algorithms and
                 agile teamwork, and I reinforce them by building real projects — like an AI notes
                 platform and a task management API. I'm looking for opportunities where I can
@@ -396,9 +395,9 @@ function About() {
                   { label: 'Backend', value: 'Node · APIs' },
                   { label: 'Database', value: 'SQL · Supabase' },
                 ].map((s) => (
-                  <div key={s.label} className="rounded-xl bg-slate-800/40 border border-white/5 p-4">
-                    <p className="text-xs uppercase tracking-widest text-teal-400/80">{s.label}</p>
-                    <p className="text-slate-200 mt-1">{s.value}</p>
+                  <div key={s.label} className="rounded-xl bg-stone-800/40 border border-white/5 p-4">
+                    <p className="text-xs uppercase tracking-widest text-amber-400/80">{s.label}</p>
+                    <p className="text-stone-200 mt-1">{s.value}</p>
                   </div>
                 ))}
               </div>
@@ -408,17 +407,17 @@ function About() {
             <div className="perspective-600 h-full">
               <div className="flip-card h-full" tabIndex={0}>
                 <div className="flip-inner relative h-full min-h-[260px]">
-                  <div className="backface-hidden absolute inset-0 bg-gradient-to-br from-teal-900/40 to-slate-900
-                    border border-teal-500/20 rounded-2xl p-8 flex flex-col justify-center">
-                    <GraduationCap className="w-12 h-12 text-teal-400 mb-4" />
+                  <div className="backface-hidden absolute inset-0 bg-gradient-to-br from-amber-900/40 to-stone-900
+                    border border-amber-500/20 rounded-2xl p-8 flex flex-col justify-center">
+                    <GraduationCap className="w-12 h-12 text-amber-400 mb-4" />
                     <h3 className="text-xl font-semibold">Diploma in Software Engineering</h3>
-                    <p className="text-slate-400 text-sm mt-2">Hover to see focus areas</p>
+                    <p className="text-stone-400 text-sm mt-2">Hover to see focus areas</p>
                   </div>
-                  <div className="flip-back backface-hidden absolute inset-0 bg-slate-900 border border-teal-500/20
+                  <div className="flip-back backface-hidden absolute inset-0 bg-stone-900 border border-amber-500/20
                     rounded-2xl p-6 flex flex-col justify-center gap-3">
                     {['Full-stack web development', 'Data structures & algorithms', 'Agile team projects', 'Secure application design'].map((t) => (
-                      <div key={t} className="flex items-center gap-2 text-sm text-slate-300">
-                        <CheckCircle2 className="w-4 h-4 text-teal-400 shrink-0" /> {t}
+                      <div key={t} className="flex items-center gap-2 text-sm text-stone-300">
+                        <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0" /> {t}
                       </div>
                     ))}
                   </div>
@@ -434,25 +433,25 @@ function About() {
 
 function Skills() {
   return (
-    <section id="skills" className="py-24 bg-slate-900/30">
+    <section id="skills" className="py-24 bg-stone-900/30">
       <div className="max-w-6xl mx-auto px-6">
         <Reveal>
-          <SectionHeading kicker="// expertise" title="Skills & Technologies" />
+          <SectionHeading kicker="My expertise" title="Skills & Technologies" />
         </Reveal>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {skillGroups.map((group, i) => (
             <Reveal key={group.title} delay={i * 100}>
-              <TiltCard className="bg-slate-900/70 border border-white/5 rounded-2xl p-6 h-full">
-                <div className="text-teal-400 mb-4">{group.icon}</div>
+              <TiltCard className="bg-stone-900/70 border border-white/5 rounded-2xl p-6 h-full">
+                <div className="text-amber-400 mb-4">{group.icon}</div>
                 <h3 className="font-semibold text-lg mb-3">{group.title}</h3>
                 <ul className="space-y-2 mb-4">
                   {group.skills.map((s) => (
-                    <li key={s} className="text-sm text-slate-400 flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-teal-500/70" /> {s}
+                    <li key={s} className="text-sm text-stone-400 flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 rounded-full bg-amber-500/70" /> {s}
                     </li>
                   ))}
                 </ul>
-                <p className="text-xs text-slate-500 leading-relaxed">{group.blurb}</p>
+                <p className="text-xs text-stone-500 leading-relaxed">{group.blurb}</p>
               </TiltCard>
             </Reveal>
           ))}
@@ -467,28 +466,28 @@ function Projects() {
     <section id="projects" className="py-24">
       <div className="max-w-6xl mx-auto px-6">
         <Reveal>
-          <SectionHeading kicker="// portfolio" title="Featured Projects" />
+          <SectionHeading kicker="My work" title="Featured Projects" />
         </Reveal>
         <div className="grid md:grid-cols-2 gap-8">
           {projects.map((p, i) => (
             <Reveal key={p.title} delay={(i % 2) * 120}>
-              <TiltCard className="bg-slate-900/60 border border-white/5 rounded-2xl p-8 h-full flex flex-col">
+              <TiltCard className="bg-stone-900/60 border border-white/5 rounded-2xl p-8 h-full flex flex-col">
                 <div className="flex items-start justify-between mb-4">
                   <h3 className="text-xl font-semibold">{p.title}</h3>
-                  <Code2 className="w-5 h-5 text-teal-400/70 shrink-0" />
+                  <Code2 className="w-5 h-5 text-amber-400/70 shrink-0" />
                 </div>
-                <p className="text-slate-400 text-sm leading-relaxed mb-5">{p.description}</p>
+                <p className="text-stone-400 text-sm leading-relaxed mb-5">{p.description}</p>
                 <div className="flex flex-wrap gap-2 mb-5">
                   {p.stack.map((t) => (
-                    <span key={t} className="text-xs font-mono px-2.5 py-1 rounded-md bg-teal-500/10 text-teal-300 border border-teal-500/20">
+                    <span key={t} className="text-xs px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-300/90 border border-amber-500/20">
                       {t}
                     </span>
                   ))}
                 </div>
                 <ul className="mt-auto space-y-1.5">
                   {p.highlights.map((h) => (
-                    <li key={h} className="text-xs text-slate-500 flex items-center gap-2">
-                      <ChevronRight className="w-3 h-3 text-teal-500" /> {h}
+                    <li key={h} className="text-xs text-stone-500 flex items-center gap-2">
+                      <ChevronRight className="w-3 h-3 text-amber-500" /> {h}
                     </li>
                   ))}
                 </ul>
@@ -503,33 +502,33 @@ function Projects() {
 
 function Experience() {
   return (
-    <section id="experience" className="py-24 bg-slate-900/30">
+    <section id="experience" className="py-24 bg-stone-900/30">
       <div className="max-w-6xl mx-auto px-6">
         <Reveal>
-          <SectionHeading kicker="// journey" title="Education & Experience" />
+          <SectionHeading kicker="My journey" title="Education & Experience" />
         </Reveal>
         <div className="relative max-w-3xl mx-auto">
-          <div className="absolute left-6 top-0 bottom-0 w-px bg-gradient-to-b from-teal-500/50 via-teal-500/20 to-transparent" />
+          <div className="absolute left-6 top-0 bottom-0 w-px bg-gradient-to-b from-amber-500/50 via-amber-500/20 to-transparent" />
           <div className="space-y-10">
             {experience.map((e, i) => (
               <Reveal key={e.title} delay={i * 120}>
                 <div className="relative pl-16">
-                  <div className="absolute left-0 top-0 w-12 h-12 rounded-xl bg-slate-900 border border-teal-500/25
-                    flex items-center justify-center text-teal-400 shadow-[0_0_24px_rgba(45,212,191,0.12)]">
+                  <div className="absolute left-0 top-0 w-12 h-12 rounded-xl bg-stone-900 border border-amber-500/25
+                    flex items-center justify-center text-amber-400 shadow-[0_0_24px_rgba(217,154,78,0.12)]">
                     {e.icon}
                   </div>
-                  <div className="bg-slate-900/60 border border-white/5 rounded-2xl p-6">
+                  <div className="bg-stone-900/60 border border-white/5 rounded-2xl p-6">
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                       <h3 className="font-semibold text-lg">{e.title}</h3>
-                      <span className="text-xs font-mono px-2.5 py-1 rounded-md bg-teal-500/10 text-teal-300 border border-teal-500/20">
+                      <span className="text-xs px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-300/90 border border-amber-500/20">
                         {e.period}
                       </span>
                     </div>
-                    <p className="text-sm text-teal-400/80 mb-3">{e.org}</p>
+                    <p className="text-sm text-amber-400/80 mb-3">{e.org}</p>
                     <ul className="space-y-1.5">
                       {e.points.map((pt) => (
-                        <li key={pt} className="text-sm text-slate-400 flex items-start gap-2">
-                          <ChevronRight className="w-3.5 h-3.5 text-teal-500 mt-0.5 shrink-0" /> {pt}
+                        <li key={pt} className="text-sm text-stone-400 flex items-start gap-2">
+                          <ChevronRight className="w-3.5 h-3.5 text-amber-500 mt-0.5 shrink-0" /> {pt}
                         </li>
                       ))}
                     </ul>
@@ -596,12 +595,12 @@ function Contact() {
     <section id="contact" className="py-24">
       <div className="max-w-6xl mx-auto px-6">
         <Reveal>
-          <SectionHeading kicker="// contact" title="Let's Work Together" />
+          <SectionHeading kicker="Get in touch" title="Let's Work Together" />
         </Reveal>
         <div className="grid lg:grid-cols-2 gap-12">
           <Reveal>
             <div className="space-y-6">
-              <p className="text-slate-400 leading-relaxed">
+              <p className="text-stone-400 leading-relaxed">
                 I'm open to internships, junior developer roles and freelance projects.
                 Whether you have a question or an opportunity, my inbox is always open.
               </p>
@@ -611,12 +610,12 @@ function Contact() {
                 { icon: <MapPin className="w-5 h-5" />, label: 'Location', value: 'Mufaose 14 Murungu, Zimbabwe' },
               ].map((c) => (
                 <div key={c.label} className="flex items-center gap-4">
-                  <div className="w-11 h-11 rounded-xl bg-slate-900 border border-teal-500/25 flex items-center justify-center text-teal-400">
+                  <div className="w-11 h-11 rounded-xl bg-stone-900 border border-amber-500/25 flex items-center justify-center text-amber-400">
                     {c.icon}
                   </div>
                   <div>
-                    <p className="text-xs uppercase tracking-widest text-slate-500">{c.label}</p>
-                    <p className="text-slate-200">{c.value}</p>
+                    <p className="text-xs uppercase tracking-widest text-stone-500">{c.label}</p>
+                    <p className="text-stone-200">{c.value}</p>
                   </div>
                 </div>
               ))}
@@ -624,28 +623,28 @@ function Contact() {
           </Reveal>
 
           <Reveal delay={120}>
-            <form onSubmit={handleSubmit} className="bg-slate-900/60 border border-white/5 rounded-2xl p-8 space-y-5">
+            <form onSubmit={handleSubmit} className="bg-stone-900/60 border border-white/5 rounded-2xl p-8 space-y-5">
               <div className="grid sm:grid-cols-2 gap-5">
                 <input required name="name" type="text" placeholder="Your name"
-                  className="px-4 py-3 rounded-2xl bg-slate-800/60 border border-slate-700 text-white placeholder-slate-500
-                    focus:outline-none focus:border-teal-500/60 transition-colors" />
+                  className="px-4 py-3 rounded-2xl bg-stone-800/60 border border-stone-700 text-white placeholder-stone-500
+                    focus:outline-none focus:border-amber-500/60 transition-colors" />
                 <input required name="email" type="email" placeholder="Your email"
-                  className="px-4 py-3 rounded-2xl bg-slate-800/60 border border-slate-700 text-white placeholder-slate-500
-                    focus:outline-none focus:border-teal-500/60 transition-colors" />
+                  className="px-4 py-3 rounded-2xl bg-stone-800/60 border border-stone-700 text-white placeholder-stone-500
+                    focus:outline-none focus:border-amber-500/60 transition-colors" />
               </div>
               <input name="subject" type="text" placeholder="Subject"
-                className="w-full px-4 py-3 rounded-2xl bg-slate-800/60 border border-slate-700 text-white placeholder-slate-500
-                  focus:outline-none focus:border-teal-500/60 transition-colors" />
+                className="w-full px-4 py-3 rounded-2xl bg-stone-800/60 border border-stone-700 text-white placeholder-stone-500
+                  focus:outline-none focus:border-amber-500/60 transition-colors" />
               <textarea required name="message" rows={5} placeholder="Your message"
-                className="w-full px-4 py-3 rounded-2xl bg-slate-800/60 border border-slate-700 text-white placeholder-slate-500
-                  focus:outline-none focus:border-teal-500/60 transition-colors resize-none" />
+                className="w-full px-4 py-3 rounded-2xl bg-stone-800/60 border border-stone-700 text-white placeholder-stone-500
+                  focus:outline-none focus:border-amber-500/60 transition-colors resize-none" />
               <button type="submit" disabled={sending}
-                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-teal-600 hover:bg-teal-500
-                  disabled:opacity-60 disabled:cursor-not-allowed text-white font-medium transition-all hover:shadow-lg hover:shadow-teal-900/40">
+                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-amber-600 hover:bg-amber-500
+                  disabled:opacity-60 disabled:cursor-not-allowed text-white font-medium transition-all hover:shadow-lg hover:shadow-amber-900/40">
                 <Send className="w-4 h-4" /> {sending ? 'Sending…' : 'Send Message'}
               </button>
               {sent && (
-                <p className="text-teal-400 text-sm text-center">Thanks for reaching out — I'll get back to you soon.</p>
+                <p className="text-amber-400 text-sm text-center">Thanks for reaching out — I'll get back to you soon.</p>
               )}
               {error && <p className="text-red-400 text-sm text-center">{error}</p>}
             </form>
@@ -660,16 +659,16 @@ function Footer() {
   return (
     <footer className="border-t border-white/5 py-10">
       <div className="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <p className="text-slate-500 text-sm">
-          <span className="text-teal-400 font-mono">{'<'}</span> Takunda Dzowa <span className="text-teal-400 font-mono">{'/>'}</span>
+        <p className="text-stone-500 text-sm">
+          Takunda Dzowa · Full-Stack Developer
         </p>
         <div className="flex items-center gap-4">
           <a href="https://github.com" target="_blank" rel="noreferrer" aria-label="GitHub"
-            className="text-slate-500 hover:text-teal-300 transition-colors"><Github className="w-4 h-4" /></a>
+            className="text-stone-500 hover:text-amber-300 transition-colors"><Github className="w-4 h-4" /></a>
           <a href="https://linkedin.com" target="_blank" rel="noreferrer" aria-label="LinkedIn"
-            className="text-slate-500 hover:text-teal-300 transition-colors"><Linkedin className="w-4 h-4" /></a>
+            className="text-stone-500 hover:text-amber-300 transition-colors"><Linkedin className="w-4 h-4" /></a>
         </div>
-        <p className="text-slate-600 text-sm">© {new Date().getFullYear()} All rights reserved.</p>
+        <p className="text-stone-600 text-sm">© {new Date().getFullYear()} All rights reserved.</p>
       </div>
     </footer>
   );
@@ -677,7 +676,7 @@ function Footer() {
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-[#0a0f0f] text-slate-100 overflow-x-hidden">
+    <div className="min-h-screen bg-[#171310] text-stone-100 overflow-x-hidden">
       <Header />
       <Hero />
       <About />
